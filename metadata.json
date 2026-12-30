@@ -1,0 +1,6 @@
+{
+  "name": "Folio — Local PDF Studio",
+  "description": "Local-first web PDF viewer and editor scaffold powered by PDFium WebAssembly. Zero backend, zero network calls after load, offline PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

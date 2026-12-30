@@ -1,0 +1,74 @@
+name: Bug Report
+description: Report a rendering, annotation, redaction, OCR, or export bug
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! **Never attach confidential or personal PDFs.**
+        If possible, reproduce using a bundled fixture (`fixture-100p.pdf`, `fixture-redact.pdf`, `fixture-form-xobject.pdf`, `fixture-scanned.pdf`) or a sanitized synthetic file.
+
+  - type: textarea
+    id: pdf-details
+    attributes:
+      label: PDF Characteristics / Fixture
+      description: Which PDF triggered this? Include approximate file size, total page count, and whether it contains scans, rotated pages, or Form XObjects.
+      placeholder: "e.g., Synthetic 4-page PDF (~1.2 MB), scanned image on page 2, rotated 90°"
+    validations:
+      required: true
+
+  - type: input
+    id: page-number
+    attributes:
+      label: Page Number(s)
+      description: Which 1-based page number(s) show the problem?
+      placeholder: "e.g., Page 3 (or N/A for whole document)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+      placeholder: "e.g., Ctrl+F should highlight the OCR-injected word directly over the scanned text."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What happened instead? For redaction issues, DO NOT post secrets — describe whether a leak or error occurred.
+      placeholder: "e.g., Highlight shifted right by ~20px at 150% zoom."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open fixture-...
+        2. Zoom to 150%
+        3. Click Tools -> Run Offline OCR
+        4. ...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS & Cross-Origin Isolation
+      description: Include browser version, OS, and result of `window.crossOriginIsolated` in DevTools Console.
+      placeholder: "e.g., Chrome 134 / macOS 15.3 / crossOriginIsolated: true"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Errors / Network Tab Check
+      description: Paste any console errors and confirm whether DevTools Network showed zero external requests.
+      render: shell

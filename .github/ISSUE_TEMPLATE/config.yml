@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Redaction Leak / Network Egress)
+    url: https://github.com/OWNER/REPO/security/advisories/new
+    about: Please report recoverable redacted data or unexpected outbound requests privately.
